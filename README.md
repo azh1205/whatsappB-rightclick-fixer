@@ -1,3 +1,8 @@
+ [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+ [![Chrome Extension](https://img.shields.io/badge/Chrome-Extension-brightgreen.svg)]()
+ [![Made With JavaScript](https://img.shields.io/badge/Made%20With-JavaScript-yellow.svg)]()
+
+
 # WhatsApp Web — Right Click Fixer
 
 Kumpulan cara untuk mengembalikan menu klik kanan (context menu) di WhatsApp Web yang dinonaktifkan oleh browser atau script tertentu.
