@@ -1,6 +1,6 @@
 # WhatsApp Web — Right Click Fixer
 
-Kumpulan cara untuk mengembalikan menu klik kanan (context menu) di WhatsApp Web yang dinonaktifkan oleh browser atau skrip tertentu.
+Kumpulan cara untuk mengembalikan menu klik kanan (context menu) di WhatsApp Web yang dinonaktifkan oleh browser atau script tertentu.
 
 ---
 
@@ -14,7 +14,7 @@ Cara paling cepat, langsung dijalankan di browser tanpa instalasi apapun.
 2. Tekan `F12` atau `Ctrl+Shift+I` untuk membuka DevTools
 3. Klik tab **Console**
 4. Jika muncul peringatan *"Don't paste code..."*, ketik `allow pasting` lalu tekan Enter
-5. Copy skrip di bawah ini, paste ke console, lalu tekan Enter
+5. Copy script di bawah ini, paste ke console, lalu tekan Enter
 
 ```js
 window.addEventListener('contextmenu', e => e.stopPropagation(), true);
@@ -24,9 +24,9 @@ window.addEventListener('contextmenu', e => e.stopPropagation(), true);
 
 ---
 
-## Metode 2 — Bookmarklet (Disable Right-Click Bawaan WhatsApp)
+## Metode 2 — Bookmarklet (Klik di Bookmark bar)
 
-Bookmarklet adalah bookmark biasa yang isinya skrip JavaScript. Cocok kalau kamu sering butuh toggle on/off tanpa buka DevTools.
+Bookmarklet adalah bookmark biasa yang isinya script JavaScript. Cocok kalau kamu sering butuh toggle on/off tanpa buka DevTools.
 
 ### Langkah-langkah
 
@@ -35,7 +35,7 @@ Bookmarklet adalah bookmark biasa yang isinya skrip JavaScript. Cocok kalau kamu
 2. Klik kanan di area bookmarks bar → pilih **Add page...** atau **Tambahkan halaman**
 3. Isi kolom:
    - **Name / Nama:** `WA Fix Right Click`
-   - **URL:** Copy skrip di bawah ini dan paste sebagai URL
+   - **URL:** Copy script di bawah ini dan paste sebagai URL
 
 ```
 javascript:(function(){var h=function(e){e.stopPropagation();};window._cmHandler=h;window.addEventListener('contextmenu',h,true);alert('Right-click disabled');})();
@@ -95,7 +95,7 @@ whatsapp-rightclick-extension-v2/
 
 ## Cara kerja
 
-WhatsApp Web mendaftarkan event listener `contextmenu` untuk menonaktifkan klik kanan bawaan browser. Skrip ini mendaftarkan listener baru dengan prioritas lebih tinggi menggunakan `stopImmediatePropagation`, sehingga listener milik WhatsApp tidak sempat dieksekusi dan menu klik kanan native browser tetap muncul.
+WhatsApp Web mendaftarkan event listener `contextmenu` untuk menonaktifkan klik kanan bawaan browser. script ini mendaftarkan listener baru dengan prioritas lebih tinggi menggunakan `stopImmediatePropagation`, sehingga listener milik WhatsApp tidak sempat dieksekusi dan menu klik kanan native browser tetap muncul.
 
 ---
 
@@ -103,8 +103,8 @@ WhatsApp Web mendaftarkan event listener `contextmenu` untuk menonaktifkan klik 
 
 | File | Keterangan |
 |---|---|
-| `bookmarklet.js` | Skrip untuk metode bookmarklet |
-| `console.js` | Skrip untuk metode console |
+| `bookmarklet.js` | script untuk metode bookmarklet |
+| `console.js` | script untuk metode console |
 | `whatsapp-rightclick-extension-v2/` | Folder Chrome extension |
 
 ---
