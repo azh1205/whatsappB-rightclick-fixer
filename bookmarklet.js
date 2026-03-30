@@ -1,0 +1,1 @@
+javascript:(function(){var h=function(e){e.stopPropagation();};window._cmHandler=h;window.addEventListener('contextmenu',h,true);alert('Right-click disabled');})();

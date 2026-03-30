@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      width: 240px;
+      background: #ffffff;
+      color: #1a1a1a;
+    }
+
+    .header {
+      padding: 16px 16px 12px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .icon {
+      width: 28px;
+      height: 28px;
+    }
+
+    .title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+
+    .subtitle {
+      font-size: 11px;
+      color: #888;
+      margin-left: 38px;
+    }
+
+    .body {
+      padding: 16px;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .status-label {
+      font-size: 13px;
+      color: #444;
+    }
+
+    /* Toggle switch */
+    .toggle-wrap {
+      position: relative;
+      width: 44px;
+      height: 24px;
+    }
+
+    .toggle-wrap input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #d1d1d1;
+      border-radius: 24px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .slider:before {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      left: 3px;
+      top: 3px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.2s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    input:checked + .slider {
+      background: #25d366;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 20px;
+      text-align: center;
+      width: 100%;
+    }
+
+    .badge.on {
+      background: #e6f9ee;
+      color: #1a7a40;
+    }
+
+    .badge.off {
+      background: #fff0f0;
+      color: #b33030;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: #aaa;
+      margin-top: 12px;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .not-whatsapp {
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .not-whatsapp .emoji {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .not-whatsapp p {
+      font-size: 12px;
+      color: #888;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-row">
+    <svg class="icon" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="28" height="28" rx="8" fill="#25d366"/>
+      <path d="M14 5C9.03 5 5 9.03 5 14c0 1.62.43 3.14 1.18 4.45L5 23l4.72-1.24A8.95 8.95 0 0014 23c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 16.2c-1.48 0-2.87-.4-4.07-1.1l-.29-.17-3 .79.8-2.92-.19-.3A7.17 7.17 0 016.8 14C6.8 9.47 10.47 5.8 14 5.8c3.96 0 7.2 3.24 7.2 7.2 0 3.96-3.24 7.2-7.2 7.2zm3.96-5.4c-.22-.11-1.28-.63-1.48-.7-.2-.07-.34-.11-.49.11-.14.22-.56.7-.69.84-.13.14-.25.16-.47.05-.22-.11-.93-.34-1.77-1.09-.65-.58-1.09-1.3-1.22-1.52-.13-.22-.01-.34.1-.45.1-.1.22-.25.33-.38.11-.13.14-.22.22-.37.07-.15.04-.28-.02-.39-.06-.11-.49-1.18-.67-1.62-.18-.43-.36-.37-.49-.38h-.42c-.14 0-.38.05-.58.28-.2.22-.76.74-.76 1.81s.78 2.1.89 2.24c.11.15 1.53 2.34 3.71 3.28.52.22.92.36 1.24.46.52.17 1 .14 1.37.09.42-.06 1.28-.52 1.46-1.03.18-.5.18-.94.13-1.03-.05-.09-.2-.14-.42-.25z" fill="white"/>
+    </svg>
+    <span class="title">Right-Click Fixer</span>
+  </div>
+  <div class="subtitle">WhatsApp Web</div>
+</div>
+
+<div id="main-body" class="body" style="display:none">
+  <div class="status-row">
+    <span class="status-label">Right-click menu</span>
+    <label class="toggle-wrap">
+      <input type="checkbox" id="toggle">
+      <span class="slider"></span>
+    </label>
+  </div>
+  <div id="badge" class="badge on">Enabled</div>
+  <p class="hint">Persists across page reloads.<br>Toggle anytime from this popup.</p>
+</div>
+
+<div id="not-wa" class="not-whatsapp" style="display:none">
+  <div class="emoji">💬</div>
+  <p>Open <strong>WhatsApp Web</strong> to use this extension.</p>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>
